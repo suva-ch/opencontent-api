@@ -19,8 +19,8 @@ paths:
   /v1/Lwr:
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get rulesets by professional field
       description: Retrieves a list of rulesets filtered by professional field and language.
       parameters:
@@ -53,13 +53,15 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/RulesetDto'
+        '404':
+          description: No rulesets found for the given filters.
       security:
         - ApiKey: [ ]
   '/v1/Lwr/{id}':
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get ruleset by ID
       description: Retrieves a ruleset by its unique ID and language.
       parameters:
@@ -85,13 +87,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RulesetDto'
+        '404':
+          description: Ruleset not found.
       security:
         - ApiKey: [ ]
   '/v1/Lwr/{uniqueId}':
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get ruleset by unique ID
       description: Retrieves a ruleset by its unique ID with language embedded (id_language).
       parameters:
@@ -109,13 +113,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RulesetDto'
+        '404':
+          description: Ruleset not found or unique ID format is invalid.
       security:
         - ApiKey: [ ]
   '/v1/Lwr/rules/{id}':
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get rule by ID
       description: Retrieves a rule by its unique ID and language.
       parameters:
@@ -141,13 +147,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RuleDto'
+        '404':
+          description: Rule not found.
       security:
         - ApiKey: [ ]
   '/v1/Lwr/rules/{uniqueId}':
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get rule by unique ID
       description: Retrieves a rule by its unique ID with language embedded (id_language).
       parameters:
@@ -165,13 +173,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RuleDto'
+        '404':
+          description: Rule not found or unique ID format is invalid.
       security:
         - ApiKey: [ ]
   /v1/Lwr/languages:
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get languages
       description: Retrieves a list of available languages for LWR.
       responses:
@@ -188,8 +198,8 @@ paths:
   /v1/Lwr/professionalFields:
     get:
       tags:
-        - vitalRules
         - prevention
+        - vitalRules
       summary: Get professional fields
       description: Retrieves a list of professional fields for the specified language.
       parameters:
@@ -306,18 +316,15 @@ components:
         imageUrl:
           type: string
           description: Image URL associated with the rule.
-          default: 
           nullable: true
         videoUrl:
           type: string
           description: Video URL associated with the rule.
-          default: 
           nullable: true
         vimeoId:
           type: integer
           description: Vimeo ID of the video associated with the rule.
           format: int64
-          default: 
           nullable: true
         issueDate:
           type: string
@@ -372,7 +379,6 @@ components:
         imageUrl:
           type: string
           description: Image URL associated with the ruleset.
-          default: 
           nullable: true
         url:
           type: string
@@ -384,7 +390,6 @@ components:
           items:
             $ref: '#/components/schemas/RuleDto'
           description: Collection of rules associated with the ruleset.
-          default: 
           nullable: true
         issueDate:
           type: string
@@ -409,7 +414,8 @@ components:
       name: X-API-KEY
       in: header
 security:
-  - X-API-KEY: [ ]
+  - ApiKey: [ ]
 tags:
+  - name: Lwr
   - name: vitalRules
     description: 'API for managing and retrieving LWR-related data, including rulesets, rules, and professional fields.'
