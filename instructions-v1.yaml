@@ -386,7 +386,8 @@ components:
       name: X-API-KEY
       in: header
 security:
-  - X-API-KEY: [ ]
+  - ApiKey: [ ]
 tags:
+  - name: Dsp
   - name: instructions
     description: 'API for managing and retrieving instructions related data, including job profiles and professional fields.'

@@ -39,7 +39,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["bf8a6e33-65fb-19d5-46d5-368c0dfda498"]
+          example:
+            - bf8a6e33-65fb-19d5-46d5-368c0dfda498
         - name: contentTypeId
           in: query
           description: Array of content type IDs to filter documents
@@ -48,7 +49,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["2bc5b378-3e69-7f7a-ca4f-3d05593cce3d"]
+          example:
+            - 2bc5b378-3e69-7f7a-ca4f-3d05593cce3d
         - name: topicId
           in: query
           description: Array of topic IDs to filter documents
@@ -57,7 +59,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["7aa3d28c-e54d-d9ec-c8ba-beeada5d4893"]
+          example:
+            - 7aa3d28c-e54d-d9ec-c8ba-beeada5d4893
         - name: searchTerm
           in: query
           description: Search term to filter documents by name or description
@@ -304,7 +307,8 @@ components:
       name: X-API-KEY
       in: header
 security:
-  - X-API-KEY: [ ]
+  - ApiKey: [ ]
 tags:
+  - name: PreventionDocuments
   - name: documents
     description: 'API for managing and retrieving prevention documents, including filtering by industries, topics, and content types.'
