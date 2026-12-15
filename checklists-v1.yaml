@@ -101,7 +101,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["bf8a6e33-65fb-19d5-46d5-368c0dfda498"]
+          example:
+            - bf8a6e33-65fb-19d5-46d5-368c0dfda498
         - name: topicId
           in: query
           description: Array of topic IDs to filter checklists.
@@ -110,7 +111,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["4f468c82-ce05-19b6-e628-1318e43899d7"]
+          example:
+            - 4f468c82-ce05-19b6-e628-1318e43899d7
         - name: audienceId
           in: query
           description: Array of audience IDs to filter checklists.
@@ -119,7 +121,8 @@ paths:
             items:
               type: string
               format: uuid
-          example: ["521af021-3fb3-631a-ac7d-3c3e848f1a2c"]
+          example:
+            - 521af021-3fb3-631a-ac7d-3c3e848f1a2c
         - name: debugMode
           in: query
           description: Enables debug mode for additional information.
@@ -504,7 +507,8 @@ components:
       name: X-API-KEY
       in: header
 security:
-  - X-API-KEY: [ ]
+  - ApiKey: [ ]
 tags:
+  - name: Checklists
   - name: checklists
     description: 'API for managing and retrieving checklists, including filtering by industries, topics, and audiences.'
